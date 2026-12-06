@@ -64,7 +64,14 @@ export function createApp(store,{inspect=inspectRelease}={}) {
         }
         state.title=title;state.criteria=criteria;state.releaseUrl=releaseUrl;state.evidenceCurrent=true;state.observedAt=new Date().toISOString();
       } else if(body.action==='scope') {
+        const previousCriteria=new Map(state.current.criteria.map(c=>[c.id,c]));
+        const previousChecks=new Map(state.current.checks.map(c=>[c.id,c]));
         state.criteria=criteriaFrom(body.criteria);
+        state.current.checks=state.criteria.map(c=>{
+          const previous=previousCriteria.get(c.id);
+          if(previous&&canonical(previous)===canonical(c)&&previousChecks.has(c.id))return previousChecks.get(c.id);
+          return {id:c.id,label:c.description,status:c.kind==='manual'?'manual':'unavailable',detail:c.kind==='manual'?'Reviewer confirmation required':'Run evidence checks for this updated requirement',url:null};
+        });
         state.current.criteria=structuredClone(state.criteria);
         state.evidenceCurrent=false;
       } else if(body.action==='reset-example') {

@@ -76,6 +76,9 @@ test('database-backed API isolates browsers, rejects cross-origin writes and han
     assert.equal(approved.status,200);const approvedState=await approved.json();assert.equal(approvedState.status,'approved');assert.ok(!approvedState.receipts[0].at.startsWith('1900'));
     const stale=await call('/api/action',{action:'example-change',version:state.version},cookie);assert.equal(stale.status,409);
     const changed=await call('/api/action',{action:'example-change',version:approvedState.version},cookie);assert.equal((await changed.json()).status,'needs-review');
+    const current=await (await call('/api/state',null,cookie)).json();
+    const scoped=await call('/api/action',{action:'scope',version:current.version,criteria:[...current.criteria,{id:'new-asset',description:'Include the manifest',kind:'asset',value:'manifest.txt'}]},cookie);
+    const revised=await scoped.json();assert.equal(revised.evidenceCurrent,false);assert.equal(revised.current.checks.length,4);assert.equal(revised.current.checks.at(-1).status,'unavailable');
     const second=await call('/api/workspace',{}),other=await second.json();assert.equal(other.receipts.length,0);
     const restored=await call('/api/state',null,cookie);assert.equal((await restored.json()).receipts.length,1);
   }finally{await store.close();}
