@@ -6,8 +6,8 @@ import { createStore } from './adapters/store.mjs';
 const port=Number(process.env.PORT??4195);
 const store=await createStore({localPath:new URL('./.data/postgres',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1')});
 const handle=createApp(store);
-const assets=new Map([['/','index.html'],['/app.js','app.js'],['/style.css','style.css']]);
-const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8'};
+const assets=new Map([['/','index.html'],['/app.js','app.js'],['/style.css','style.css'],['/fonts/dm-sans.woff2','fonts/dm-sans.woff2'],['/fonts/instrument-serif.woff2','fonts/instrument-serif.woff2']]);
+const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',woff2:'font/woff2'};
 const server=http.createServer(async(req,res)=>{
   try{
     const origin=`http://127.0.0.1:${port}`;
