@@ -1,0 +1,15 @@
+{
+  "name": "scopecheck-receipts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/check-build.mjs"
+  },
+  "dependencies": { "@netlify/database": "2.0.4" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.1" }
+}

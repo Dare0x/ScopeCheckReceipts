@@ -1,0 +1,16 @@
+{
+  "updated_on": "2026-12-06",
+  "event": "Netlify Unwrapped",
+  "track": "Week 2 — Work tools",
+  "project_started_on": "2026-12-06",
+  "official_deadline_wat": "2026-12-15T08:59:00+01:00",
+  "internal_submission_target_wat": "2026-12-13T18:00:00+01:00",
+  "rules_url": "https://www.netlify.com/unwrapped/rules/",
+  "proposed_primitive": "Netlify Database",
+  "local_core": "working; approval/change/history flow checked in browser; 9 automated tests",
+  "hosted_primitive_verified": false,
+  "live_site_url": null,
+  "netlify_team_slug": null,
+  "final_submission_receipt": null,
+  "submitted": false
+}
